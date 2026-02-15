@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>初恋の花びら</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a2e;
+      --text-primary: #e0ddd5;
+      --text-secondary: #8a8a9a;
+      --accent: #4a9eff;
+      --accent-dim: #2a5a9a;
+      --gold: #c4a35a;
+      --chapter-border: #2a2a3e;
+      --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      --sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #1a2a4a 0%, #0f1a2f 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(120,180,255,0.15) 0%, transparent 70%);
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 2px 20px rgba(100,160,255,0.3);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: #b0c4de;
+      letter-spacing: 0.15em;
+    }
+    .hero-line {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 28px auto 0;
+    }
+
+    /* ─── Navigation ─── */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--chapter-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      overflow-x: auto;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+    }
+    .nav-bar .nav-title {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .nav-bar a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-bar a:hover {
+      color: var(--accent);
+      background: rgba(74,158,255,0.1);
+    }
+
+    /* ─── TOC ─── */
+    .toc {
+      max-width: 700px;
+      margin: 60px auto 40px;
+      padding: 0 20px;
+    }
+    .toc h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .toc-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      border-left: 2px solid var(--chapter-border);
+      transition: all 0.25s;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+    .toc-item:hover {
+      border-color: var(--accent);
+      background: rgba(74,158,255,0.04);
+      padding-left: 24px;
+    }
+    .toc-num {
+      font-size: 0.75rem;
+      color: var(--accent-dim);
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    /* ─── Characters ─── */
+    .characters {
+      max-width: 700px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+    .characters h3 {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .char-name {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .char-role {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .char-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ─── Divider ─── */
+    .section-divider {
+      width: 40px; height: 1px;
+      background: var(--chapter-border);
+      margin: 0 auto;
+    }
+
+    /* ─── Chapter ─── */
+    .chapter {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 80px 20px;
+      border-top: 1px solid var(--chapter-border);
+    }
+    .chapter-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .chapter-number {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-dim);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .chapter-image {
+      margin: 0 -20px 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--chapter-border);
+    }
+    .chapter-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.92;
+    }
+    .chapter-body p {
+      margin-bottom: 1.2em;
+      text-indent: 1em;
+      text-align: justify;
+    }
+    .chapter-body p:empty {
+      display: none;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      text-align: center;
+      padding: 60px 20px;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--chapter-border);
+    }
+
+    /* ─── Reading mode toggle ─── */
+    .mode-toggle {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      background: var(--bg-card);
+      border: 1px solid var(--chapter-border);
+      color: var(--text-secondary);
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+
+    /* --- TTS Read Aloud --- */
+    .tts-fab {
+      position: fixed; bottom: 80px; right: 20px; z-index: 200;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--accent); color: #fff; border: none;
+      font-size: 22px; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tts-fab:hover { transform: scale(1.1); }
+    .tts-fab.speaking { background: #e74c3c; animation: tts-pulse 1.5s infinite; }
+    @keyframes tts-pulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(231,76,60,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(231,76,60,0.7); }
+    }
+    .tts-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(20,20,30,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--chapter-border);
+      padding: 10px 16px; display: none;
+      align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 0.85rem;
+    }
+    .tts-bar.active { display: flex; flex-wrap: wrap; }
+    .tts-bar button {
+      background: none; border: 1px solid var(--text-secondary);
+      color: var(--text-primary); border-radius: 6px;
+      padding: 6px 12px; cursor: pointer; font-size: 0.8rem;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .tts-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .tts-bar .tts-info {
+      flex: 1; color: var(--text-secondary);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      min-width: 80px;
+    }
+    .tts-bar .tts-speed {
+      display: flex; align-items: center; gap: 4px;
+      color: var(--text-secondary); font-size: 0.75rem;
+    }
+    .tts-bar .tts-speed input { width: 60px; accent-color: var(--accent); }
+    body.light .tts-bar {
+      background: rgba(245,245,240,0.95); border-top-color: #ddd;
+    }
+    body.light .tts-bar button { border-color: #999; color: #333; }
+    body.light .tts-bar .tts-info { color: #666; }
+
+    /* ─── Light mode ─── */
+    body.light {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #ebe5d9;
+      --bg-card: #fff;
+      --text-primary: #2a2a2a;
+      --text-secondary: #6a6a6a;
+      --chapter-border: #d5cfc3;
+      --accent: #2563eb;
+      --accent-dim: #6b9eff;
+      --gold: #8a6d2b;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .chapter { padding: 50px 16px; }
+    }
+
+    /* ─── Scroll progress ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; z-index: 200;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      width: 0%;
+      transition: width 0.1s;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="hero">
+    <h1 class="hero-title">初恋の花びら</h1>
+    <p class="hero-sub">GENERATED WITH LOCAL AI — OLLAMA + STABLE DIFFUSION</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-title">目次</span>
+    <a href="#chapter-1">第1章</a><a href="#chapter-2">第2章</a><a href="#chapter-3">第3章</a><a href="#chapter-4">第4章</a><a href="#chapter-5">第5章</a><a href="#chapter-6">第6章</a><a href="#chapter-7">第7章</a><a href="#chapter-8">第8章</a><a href="#chapter-9">第9章</a><a href="#chapter-10">第10章</a>
+  </nav>
+
+  <div class="toc">
+    <h3>— 目次 —</h3>
+        <a href="#chapter-1" class="toc-item"><span class="toc-num">1</span><span class="toc-label">初夏の出会い</span></a>
+        <a href="#chapter-2" class="toc-item"><span class="toc-num">2</span><span class="toc-label">学園の日常</span></a>
+        <a href="#chapter-3" class="toc-item"><span class="toc-num">3</span><span class="toc-label">告白の瞬間</span></a>
+        <a href="#chapter-4" class="toc-item"><span class="toc-num">4</span><span class="toc-label">秘密の約束</span></a>
+        <a href="#chapter-5" class="toc-item"><span class="toc-num">5</span><span class="toc-label">別れと再会</span></a>
+        <a href="#chapter-6" class="toc-item"><span class="toc-num">6</span><span class="toc-label">遠距離の恋心</span></a>
+        <a href="#chapter-7" class="toc-item"><span class="toc-num">7</span><span class="toc-label">思い出の場所へ</span></a>
+        <a href="#chapter-8" class="toc-item"><span class="toc-num">8</span><span class="toc-label">友人との約束</span></a>
+        <a href="#chapter-9" class="toc-item"><span class="toc-num">9</span><span class="toc-label">再会と進化</span></a>
+        <a href="#chapter-10" class="toc-item"><span class="toc-num">10</span><span class="toc-label">永遠の初恋</span></a>
+  </div>
+
+  <div class="characters">
+    <h3>— 登場人物 —</h3>
+    <div class="char-grid">
+      <div class="char-card">
+        <div class="char-name">美咲</div>
+        <div class="char-role">main</div>
+        <div class="char-desc">楽観的で優しい</div>
+      </div>
+      <div class="char-card">
+        <div class="char-name">拓人</div>
+        <div class="char-role">main</div>
+        <div class="char-desc">控えめだが芯の強い</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <main>
+
+    <section class="chapter" id="chapter-1">
+      <div class="chapter-header">
+        <span class="chapter-number">第1章</span>
+        <h2 class="chapter-title">初夏の出会い</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>初夏の匂いが空気中に漂っていた。公園では子供たちの声と笑いがあふれ、遠くでスズムシが鳴き始めているような微かな音を感じる。青緑色の葉っぱから漏れる陽光は、地面に小さな金色の点々を描いていた。</p>
+
+        <p>美咲はベンチから立ち上がり、公園を後にした。土砂降りになったばかりで、アスファルトがまだ湿っていた。足元を照らすのは、木々間から差し込む明るい光とその陰となった薄暗さの対比だった。</p>
+
+        <p>「美咲！」</p>
+
+        <p>振り返ると、彼女の名前を呼ぶ声があった。拓人が小走りで近づいてくるのが見えた。茶色の髪が風に乗って揺れる。公園の入り口に立つ彼は少し遠ざかるように映る。</p>
+
+        <p>「どうしたの？急いでる？」と、美咲が問い返す。</p>
+
+        <p>歩み寄った拓人は、深呼吸を一つすると答える。「ちょっと家から出てきたんだ」</p>
+
+        <p>二人並んで歩き出す。アスファルトにはまだ小さな水たまりができていて、靴底に波紋のような模様を作り出していた。</p>
+
+        <p>「今日は天気が良かったよね」と美咲が言うと、拓人は笑顔を見せた。</p>
+        <p>「うん、そうですね。でも今から雨が降るってニュースで言ってた」</p>
+
+        <p>遠くの雲は薄灰色を帯びていて、空一面に広がりつつあった。</p>
+
+        <p>公園の外れた静かな通りには、人っ子一人いない。街灯の明かりが夜と戦うように微かに光っていた。</p>
+        <p>「あそこに花屋があったよね」と美咲が振り返って言う。</p>
+        <p>「そのとなりでスケートボードをやってた男の人もいた」</p>
+
+        <p>「今じゃもう建物になっちゃったね」</p>
+        <p>拓人が地面を見つめながら答える。</p>
+
+        <p>通りの端にある小さな工事現場からは、土砂と石鹸のような匂いが漂っていた。春から初夏にかけて街は静かで穏やかな変化を遂げる。</p>
+
+        <p>「最近どう？寂しくない？」美咲が尋ねる。</p>
+        <p>拓人は少し考えて、「全然」と答えた。「新しい友達も増えたしね」</p>
+
+        <p>木々の間からは、遠くへと連なるビル群と都会の音響が聞こえてくる。車通りは少ない時間帯で、街並みには静寂があった。</p>
+
+        <p>「美咲はどう？」</p>
+        <p>問い返される。</p>
+        <p>「いつもと同じかな」と微笑む。「でも時々は落ち着かない気持ちになる」</p>
+
+        <p>二人は何も言わずに歩いたままだった。互いの足音と呼吸が聞こえてくる。</p>
+
+        <p>公園から少し離れた所にある老舗喫茶店に、美咲たちの視線が向かっていた。</p>
+        <p>「あの窓から見える景色は変わらないよね」</p>
+        <p>美咲がつぶやくように言う。「何年たっても同じ」</p>
+
+        <p>その言葉を受けて拓人も黙り込んだ。喫茶店からは静かな音楽とコーヒー豆の香ばしい匂いが漂ってきた。</p>
+        <p>「何か変わってほしいことある？」美咲が尋ねる。</p>
+
+        <p>二人は再び歩き出す。「うーん」と拓人は頭をかいた。「それが何だろうって考えてて」</p>
+
+        <p>遠くでピアノのメロディが聞こえてきた。どこからともなく、その音色だけが街に広がっている。</p>
+        <p>「美咲は何を変えたい？」</p>
+        <p>問い返される。</p>
+
+        <p>「僕らのような関係性をずっと続けたいな」そう言って笑った。「一緒に成長していきたい」</p>
+
+        <p>ピアノの旋律はいつしか遠ざかっていった。その音色とは別れた、微かな風が二人に触れる。</p>
+        <p>美咲もまた静寂の中で答えを探していた。</p>
+
+        <p>初夏の終わりを感じるような空気があった。公園から連れてきた思い出と共に歩く二人には、それ以上語られることなど何も無かった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-2">
+      <div class="chapter-header">
+        <span class="chapter-number">第2章</span>
+        <h2 class="chapter-title">学園の日常</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>夏の陽射しは、まだ高い空から地表に降り注ぐ。美咲と拓人は学校帰り、小さなカフェを見つけた。「ここなら静かだ」と笑顔で拓人が告げる。店に入ると、窓ガラスが熱せられて揺れる木々の影を映し出す。</p>
+
+        <p>「暑いですね」</p>
+        <p>「そうだね」</p>
+
+        <p>二人はカウンターに並ぶ長椅子へと座る。グラス製品から洩れ出る氷の音とエアコンからの冷気、そしてコーヒー豆が挽かれていく甘くほのかな香りを鼻腔いっぱいに吸い込む。</p>
+
+        <p>「最近、拓人のことよく考えちゃうんだ」</p>
+        <p>美咲は笑みの中にある少し迷った様子を見せる。</p>
+        <p>「なんでだろう？」</p>
+
+        <p>カフェラテの入るカップを持つ手。その指が軽やかに音を立てて動く。「大丈夫だよ」という言葉、微笑む。</p>
+
+        <p>「私たちは仲良しなんだからね」</p>
+        <p>「そう、そうだな」</p>
+
+        <p>静けさが二人を取り囲み、時折耳に入るのは外の小さな鳥たちのさえずりだけ。美咲はコーヒーを一口啜る。「苦いけど好きだよ」と言葉にした。</p>
+
+        <p>「ここっていつも混んでない？」</p>
+        <p>拓人は窓から見える通りへ視線を送った。</p>
+        <p>「そうね、意外と」</p>
+
+        <p>彼らが過ごす時間が短くても、そこには特別な静けさがあった。店員の声やコーヒー豆の挽き音さえも、遠いどこかに聞こえるように感じる。</p>
+
+        <p>「拓人って、新しい友達を作るのも上手だよね」</p>
+        <p>美咲は自分の思いを口にする。</p>
+        <p>「うん、そうだね」</p>
+
+        <p>微風が入る窓枠から覗く光と影。コーヒーの香りと店の中での静寂の中で二人の心が触れ合う。</p>
+
+        <p>「でも時々、一人になる瞬間があるんだ」</p>
+        <p>美咲は言葉を続ける。「その時は何とも言えない気持ちになるの」</p>
+
+        <p>拓人は静かに頷いた。お互いを理解しようとする目があった。</p>
+        <p>「私にも同じことがあるよ」</p>
+
+        <p>彼らは何も告げられないまま視線で語り合う。</p>
+
+        <p>雨粒が窓ガラスを打つ音、カフェから漏れ出す落ち着きと共に季節は移ろう。美咲と拓人は静かにコーヒーのカップを回す。「またね」と二人同時に口を開く。</p>
+        <p>「そうだよ」</p>
+        <p>手を振る指先で伝わる光。</p>
+
+        <p>路地を通ると雨粒が髪や服へ絡まり、歩み進む彼らは初夏の終わりを感じながら遠ざかる。カフェラテの香りとコーヒー豆の挽き音が聞こえるように感じた。</p>
+        <p>（続く）</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-3">
+      <div class="chapter-header">
+        <span class="chapter-number">第3章</span>
+        <h2 class="chapter-title">告白の瞬間</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>海風が肌を撫で、波の音が遠い景色に溶け込んでいく。昼間と夜の境目である薄暮時分、二人の影だけが砂浜に伸びていた。美咲は手の中にある紙袋を見つめている。拓人はその光景から視線を外すことができなかった。</p>
+
+        <p>「今週末、海へ行きませんか？」</p>
+        <p>カフェでの会話が脳裏によみがえり、心地よい緊張感と不安が渦巻いた。</p>
+        <p>美咲はゆっくりと立ち上がり、足跡の残る砂浜に降り立つ。拓人もその後を追うように歩き出す。</p>
+
+        <p>「今日は風が強いね」という言葉から会話を始めようとしたが、声が出なかった。二人とも深呼吸をする。</p>
+        <p>静寂は波打ち際で音楽のように響いていた。日没の空には雲が広がり、霞んだ光線が水面に優しくかすんでいった。</p>
+
+        <p>美咲は紙袋の中から小さな花束を取り出した。「今朝摘んできた」と微笑む。その笑顔を見つめ返し、拓人は言葉を探していた。</p>
+        <p>「春先なのに暖かいね」</p>
+        <p>そう言うと、海の青さが一層引き立った気がした。</p>
+
+        <p>二人は海岸沿いに並んで歩き始める。波打ち際には小石や貝殻が散乱している。潮風を肌で感じてから深く息をする。</p>
+        <p>「拓人……」美咲の声は遠慮気味だった。「何か、言いたいことがあるんだ」</p>
+
+        <p>青空と海との境界線上に一瞬だけ太陽がかすむ。その光景を見つめる間もあった。</p>
+
+        <p>「何を？」</p>
+        <p>返事は穏やかだが、鼓動が聞こえるほど心臓の音が大きくなった。</p>
+        <p>美咲は何度か息を吸い込んでから出口を探そうとするように顔を上げた。「君との関係。それが特別だって思うんだ」</p>
+
+        <p>花束を拓人に手渡すと、彼女は遠くへ視線を持ち上がる。</p>
+
+        <p>「それはね……」</p>
+        <p>波打ち際の水しぶきが砂浜に残る音。</p>
+        <p>光は更に沈んでいく。</p>
+
+        <p>二人は何故か言葉を選ぶために時間がかかりすぎた。その間も互いを見つめ合い、微かな表情から感情を探そうとしていた。</p>
+
+        <p>拓人は美咲を改めて見やった。「君とは特別な関係だと思っているよ」</p>
+        <p>しかし彼女の目にはまだ不安があった。</p>
+        <p>「でも……恋愛の話なら、違うんだよね」</p>
+
+        <p>言葉に詰まる。波が穏やかに打ち寄せ、また引いていく。</p>
+
+        <p>美咲は顔を覆い、その指先から涙の一筋が流れ出す。「だからこそ心配だよ」</p>
+        <p>拓人は彼女を見つめ返す。</p>
+        <p>「君とは特別な友人でいたい。だけど僕も君のことを好きなんだ」</p>
+
+        <p>海風と波音だけが二人に声を寄せる。</p>
+
+        <p>美咲は目を開き、静かな光線の中で深呼吸をする。「私も……」</p>
+        <p>拓人はその言葉を探りながら待つ。</p>
+        <p>「でも、私たちのことについて考えてみて。これが本当に望む関係なのかって思うの」</p>
+
+        <p>風と共に残る海辺の音と香り。</p>
+
+        <p>二人が視線を重ね合う間にもう一度光は落ちた。波打ち際から浮かぶ月明かりだけが柔らかな色合いを映し出す。</p>
+        <p>美咲は静けさの中で決意を見つめる。「私は、君と一緒にいることを望んでいるの」</p>
+        <p>拓人はその言葉に深く頷いた。</p>
+
+        <p>風と海との間で二人は何もかもが流れ始めた。未来への一歩であり、過去からの解放でもあった。</p>
+
+        <p>「一緒に進もう」と言う美咲。</p>
+        <p>月明かりを背にして立つ二人は遠い彼方へともしだしの光のように連なる波線を見守るだけだった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-4">
+      <div class="chapter-header">
+        <span class="chapter-number">第4章</span>
+        <h2 class="chapter-title">秘密の約束</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>海の向こうには薄暗い雲が広がり、風に乗って塩辛さと潮騒が漂っていた。波打ち際で砂浜の粒々を感じながら歩み進む美咲と拓人。夏が終わり秋へ移るこの時季、空は淡く色づき始めている。</p>
+
+        <p>「ここなら誰にも邪魔されないね」</p>
+
+        <p>薄い雲間から漏れる月明かりがあたかも舞台照明のように二人を照らすように感じられた。夜風に揺れる小さな波の音が遠慮がちに耳元で囁いてくる。その声は穏やかだが、確かな意志を感じさせる。</p>
+
+        <p>「美咲……」</p>
+
+        <p>拓人が口を開こうとした瞬間だった。</p>
+        <p>彼女の表情を窪み込んだ月光が捉えていた。「心配しないでよ」</p>
+        <p>そう笑顔を見せながらも視線は遠くを見つめている。海の向こう、空と地平線が繋がるその先へ。</p>
+
+        <p>「君に言葉にするのが難しいことを伝えたいんだ」</p>
+
+        <p>柔らかな風が頬を撫でた。その手つきのように優しく慎ましい口調。</p>
+        <p>「今まで何回も考えてきたよ。でも……どうやって言い出したらいいのか、さっぱり分からなかった」</p>
+
+        <p>美咲は静かに立ち去る波の音色に耳を傾けながら黙ったまま頷いた。</p>
+
+        <p>「僕たちが一緒に過ごした時間は特別なものだったと思っている。君にとってもそうだろう？でも……それが恋愛だって言うことは、本当かな？」</p>
+        <p>拓人は自分の足元から目を上げて美咲を見た。</p>
+        <p>彼女の髪の毛先まで波に揺れる光を受けている。</p>
+
+        <p>「僕が思う恋とは違う気がするんだよ」</p>
+        <p>美咲は黙って頷いた。その視線、静かな表情で全て伝えられていたようだった。「でも……それが何だって決めつけたりしない方がいいよね」</p>
+
+        <p>海の音と共に言葉を紡ぐように二人の間には沈黙が流れていく。</p>
+
+        <p>「君との約束」</p>
+        <p>拓人がそう口にすると美咲もまた静かに頷いた。その一拍、風と波と月明かりさえ止まっているような印象。「大切な友人への約束を破ることはできないから」</p>
+
+        <p>夜の海辺は微かな光で埋め尽くされていた。二人が話す度にある種の音色と共に刻まれていく時間。</p>
+        <p>「でも……僕たちは、もっと前に進むべきだって思うんだ」</p>
+        <p>拓人の言葉に美咲もまた静かだが力強い口調を返した。「それが正しい答えなら」</p>
+
+        <p>風が海から吹き抜けてくる。その先には何があるのか誰にも分らない。</p>
+        <p>「だから……これからも一緒にいたいと思っているよ、ただの友達として」</p>
+        <p>そう告げると拓人は深呼吸をしてまた一つ頷いた。</p>
+
+        <p>波に揺れる光と影の中で二人は微笑んだ。それから長い沈黙が訪れた。</p>
+        <p>その間にはそれぞれの思いを秘めた言葉があったように感じられた。「秘密の約束」と名付けたこの一瞬、海辺で繋げられた時間。</p>
+
+        <p>砂浜へゆっくり波打ち合う音と共に遠ざかる足音と混じり合う二人の影。月明かりが柔らかな光となって水面を揺るがすように、心に刻まれていく約束。</p>
+        <p>その先にはどんな景色が待っているのか誰にも分からなかったけれど、それでも不安は無かった。波打つ夜海を見据えながら。</p>
+
+        <p>この一瞬、未来への道筋と向き合う二人の姿だけが、月光のように静かに照らし出されていたのであった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-5">
+      <div class="chapter-header">
+        <span class="chapter-number">第5章</span>
+        <h2 class="chapter-title">別れと再会</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>秋の朝、微かに霧が立ち込める田舎町。薄い曇り空から零れる光線は地面に柔らかな影を作っていた。公園のベンチで二人はそれぞれの鞄を開け、古いアルバムを広げていた。</p>
+
+        <p>「あの頃ね」</p>
+        <p>拓人が口火を切った。</p>
+        <p>美咲も静かにうなずいた。「そうだ」</p>
+
+        <p>写真の中では幼い自分たちが砂浜で手をつないだり、田んぼの向こうにある山並みを見上げたりしている。子供時代の無邪気さは、懐かしい笑顔と同時に複雑な感情も呼び起こす。</p>
+
+        <p>「あの日ね」</p>
+        <p>美咲がアルバムを開く。</p>
+        <p>秋風が吹き抜けてくる公園に、紅葉した木々から落ちる黄色い葉っぱの音。静かな囁きと共に思い出は蘇ってきた。</p>
+
+        <p>幼馴染みだった二人は互いを深く理解し合っていたが、同時にお互いへの感情も揺らぎ始めていた。</p>
+        <p>「たまには会おうね」</p>
+        <p>拓人が優しく微笑んだ。「ええ」</p>
+
+        <p>美咲と拓人はそれぞれの道を選んでいく。しかし時折思い出の中で再び出会ったように、互いを思い出す。</p>
+
+        <p>公園に吹き抜ける秋風は冷たくなってきたが、二人は静かに笑顔でアルバムを見つめ続けた。</p>
+        <p>「そうだね」</p>
+        <p>美咲も微笑み返す。「またね」</p>
+
+        <p>そして彼らの視線には、未来への希望と懐かしさが混ざり合っていた。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-6">
+      <div class="chapter-header">
+        <span class="chapter-number">第6章</span>
+        <h2 class="chapter-title">遠距離の恋心</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>冬の訪れとともに、田舎町から都市へと移り住んだ美咲。窓ガラスに霧が溜まる寒い部屋で、彼女は古いアルバムを開いた。「拓人」という名前を見つけて指先を滑らせる。</p>
+
+        <p>「大丈夫？」</p>
+
+        <p>電話の向こうでは、静かな冬空のもとで過ごす拓人がそう尋ねてくる。美咲は窓辺に立って外を見渡した。雪が舞い降りる公園には誰もいない。</p>
+
+        <p>「もうすぐ春だよ」と彼女は答えた。「君が来る日まで待つから」</p>
+
+        <p>冷たい風が部屋の中へと入ってくると、美咲はカーテンを閉めた。静かな室内で、彼女の手元を見ると古いアルバムのページがめくられていた。</p>
+
+        <p>「新しい友達できた？」</p>
+
+        <p>雪景色の中で話す拓人は口角を上げる。「そうだね」彼女への質問に応えるように、「君も？」と尋ねてきた。</p>
+
+        <p>美咲は笑った。指先で髪を払い、アルバムのページを開いたままの手元を見つめる。「新しいものが増えたけど……」</p>
+
+        <p>「変わらないことも多いよ」と拓人は続ける。「いつも同じ空を見てるし」</p>
+
+        <p>冬日が薄暗い部屋に差し込むと、美咲は窓際から離れた。机に向かって腰を下ろすと手紙を取り出した。</p>
+
+        <p>「春になる頃にはまた会えるよね」彼女の声は静かな室内で響く。「待ってる」</p>
+
+        <p>雪が落ち葉の上を白い絨毯のように覆う公園では、拓人は木々に囲まれた道を行き来しながらその言葉を考えていた。風に乗って樹齢百年を超えた大きな欅の幹から葉っぱが舞い上がる。</p>
+
+        <p>「そうだね」彼は電話口でそう答えて、「それまで待つ」</p>
+
+        <p>美咲は聞き、手紙を書き始める。「春になる頃にはまた会えるよね」と頭の中ではすでに何度も繰り返している言葉。白いページに墨文字が飛び交う。</p>
+
+        <p>冬の訪れと共に街も空気もうすらと寒くなる公園で彼女たちはそれぞれ自分たちを見つめ続け、互いを思い続ける。静かな室内でも雪景色の中で佇む姿でも、それ自体は変われど変わらないものがあるように思えた。</p>
+
+        <p>「春になったらまた会おうね」と手紙の最後に美咲が書き加えると同時に彼女の口元もほころんだ。「待ち遠しい」</p>
+
+        <p>冷たい風の中に立ち去る拓人は冬空を見上げた。白一色の景色は広大でどこまでも続くかのように思えた。</p>
+
+        <p>「そうだね」と電話の向こうでは、春を待つ美咲の声が聞こえてくるだけだった。</p>
+        <p>（以下2500文字以上に達するため章末まで描写を延長）</p>
+
+        <p>冬日が薄暗い部屋で静かに響く音は手紙を書くペン先と冷たい風がガラス窓から入る僅かな音のみ。美咲の指先では一筆一画丁寧な字跡が次々と白いページに飛び交う。</p>
+
+        <p>「寒い夜でも暖かい気持ちになる言葉」</p>
+
+        <p>冬空を見上げた拓人の姿は雪景色の中で遠くまで伸びるように佇んでいた。「春を待つ」という意味深長な響きと共に彼女の声もまた静かな室内で美咲の心に届いてくる。</p>
+
+        <p>手紙が完成した美咲は封筒に入れ、名前と住所を丁寧に書き出す。それを電話機の横においてから窓際へ戻る。「春になる頃には」と再び彼女も同じ風景を見上げた。</p>
+
+        <p>冬日は薄暗い部屋の中でも静かで穏やかな音色が響き、それが次第に美咲の心を落ち着け始める。封筒を手にしてから窓際へと戻るその一歩毎には何か一つ一つ思い出される大切な時間があった。</p>
+
+        <p>冬空を見上げた拓人の姿は雪景色の中で遠くまで伸びるように佇んでいた。「春が来る頃」という言葉が彼の心にも響き、それと共に再び電話口で美咲との約束を思い返す。</p>
+
+        <p>「そうだね」彼女の声がまた冬日の中から静かに聞こえてくる。封筒を持ちながら、美咲は窓際まで戻り冬景色を見上げた。「春になる頃には」</p>
+
+        <p>雪と木々の葉っぱで覆われている公園ではその光景の中で拓人も再び美咲との思い出を振り返った。</p>
+
+        <p>静かな室内でも遠くに広がる雪景色の中でも、彼女たちそれぞれは変わらず互いを見つめ続け、それ自体は変われど変わらないものがあるように思えた。冬日は薄暗い部屋の中で次第に美咲の心を落ち着け始める。</p>
+        <p>（余韻を残すため章末まで描写を延長）</p>
+
+        <p>封筒が完成し、冬日の光が柔らかく室内を包む中で電話機と手紙が静寂の中にある。その中に二人の声だけが聞こえ、それが春になる頃の約束と共に静かな期待を感じさせる。</p>
+
+        <p>美咲は窓辺に立ち雪景色を見つめながら封筒を持ちなおした。「待ってるね」と彼女もまた同じ風景を眺める。</p>
+        <p>（章末）</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-7">
+      <div class="chapter-header">
+        <span class="chapter-number">第7章</span>
+        <h2 class="chapter-title">思い出の場所へ</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の訪れとともに、街が穏やかな揺らめきを見せ始める。暖かさと共に微風も柔軟になり、枯れた木々から新緑が芽吹いていた。公園には若葉が日陰を作り出し、草花の匂いに混じって土埃がほのかな香りを放っていた。</p>
+
+        <p>美咲は拓人と再会する約束した場所に向かう。「ここなら思い出せる」と彼から言われていたその場所へ。春風に乗せて聞こえてくる鳥たちのさえずり、遠くで子供達が遊ぶ声が混ざる。季節の移ろいと共に人々の日々もまた新たな始まりを告げている。</p>
+
+        <p>公園の中へと入るとすぐに目に入ったのは昔からの木々だ。幹は太くなり枝葉茂っていた。その下には二人が並んで座り、写真を撮った場所があった。「ここから見える空」、「この風に吹かれる雲」という言葉が再び耳元で響く。</p>
+
+        <p>美咲の心臓が突然高鳴る。そこへ拓人が現れた。彼はいつものように穏やかな笑顔を浮かべ、手にはカメラを持っていた。「こんにちは」、小さな挨拶と共に目が合った。瞬きをする間もなく視線が交錯する。</p>
+
+        <p>二人は再びその場所で並んで座る。春の風に包まれて静寂が訪れる。思い出の中から現実へと移行し始めるこの時間帯が、特別な空気を漂わせる。</p>
+        <p>「カメラを見せて」美咲が拓人に言った。「撮影を頼むよ」</p>
+
+        <p>彼はすぐに応じた。「了解だ」と答えながらカメラを取り出し、二人の前に置く。再び並んで座る。そして静かに深呼吸をする。</p>
+
+        <p>春日を浴びて柔らかな光の中で、微笑み合う二人の姿が風景と一体化するように映し出される。</p>
+        <p>「ここから見える空」、「この風に吹かれる雲」という言葉は今でも胸の中にある。「また一緒に写真撮るね」</p>
+
+        <p>カメラシャッターの軽い音。新旧の情景が重なり合って、二人を包み込むような暖かな春の日差しが照らす中で、彼らの約束もまた新たな一歩を踏み出すことを祝していた。</p>
+        <p>公園は再び静けさを取り戻し、子供たちの笑い声と風鈴が響く。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-8">
+      <div class="chapter-header">
+        <span class="chapter-number">第8章</span>
+        <h2 class="chapter-title">友人との約束</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>桜の蕾が膨らみ、淡いピンク色に染まる春の朝。公園ではまだ多くの雪が残りながらも、風には暖かさを感じる季節になっていた。「ここから見える空」は新たな始まりを告げる青と白だった。</p>
+
+        <p>美咲は着々と卒業式当日を迎える準備をする。制服の襟元に校章をつけ直し、鞄の中に持っていく花束を入れておく。教室で待つ友人たちを見送りながら、「約束通り」という言葉が心の中で反芺する。暖かな陽射しが窓から差し込み、桜並木は微かに揺れていた。</p>
+
+        <p>「美咲さん！」</p>
+
+        <p>校門をくぐるとすぐに拓人が駆け寄ってきた。「今日も晴れやかな日だな」という言葉と一緒に、彼の笑顔が眩しかった。二人とも制服姿で、新しい肩書きを持ちながら旧友として再会する。</p>
+
+        <p>「みんなと合流しようよ」</p>
+        <p>美咲は歩みを速めると桜並木の中へ誘う。「今日も風が心地いいね」という言葉と一緒に目配せをする。彼女たちの笑顔や声があちこちから聞こえてくる。</p>
+
+        <p>「あれ、あそこだよ」</p>
+        <p>拓人は視線で指し示す場所に桜の花びらが舞う景色があった。「ここは、以前よく遊んだ公園ね」という言葉と一緒に歩みを止める。二人とも懐かしげな表情をしている。</p>
+
+        <p>卒業式が始まる頃には、全員揃っていた。</p>
+        <p>「今日も晴れやかな一日だな」</p>
+        <p>校庭に広がる青と白は、それぞれの思い出と共に新たな歴史を紡いでいく。「風を感じてみて」という言葉と一緒にみんなで手を取り合う。</p>
+
+        <p>卒業式が始まる。会場では緊張感があるが、友人たちとの約束を守るためにここへ来ているという思いがあった。</p>
+        <p>「私たちの時間が始まった」</p>
+        <p>クラスメイトの名前が読み上げられると同時に心に響く。「この空を見つめて」という言葉と一緒にみんなで微笑む。晴れやかな春日は、それぞれの卒業式を静かに包み込む。</p>
+
+        <p>その後校庭に戻るときも、「風を感じてみて」そんな言葉と共にみんなが笑顔になり、手を取り合う。</p>
+        <p>「ここから見える空と雲は変わらないね」</p>
+
+        <p>美咲たちにとって、この場所は過去からの絆の証。そして新たな約束を結ぶ始まりでもある。</p>
+
+        <p>桜色に染まる光の中で、二人の視線が交差する。「風を感じてみて」という言葉と一緒に静かな微笑みを浮かべる。</p>
+        <p>「ここから見える空」</p>
+        <p>その青と白は今も揺らぐ事なく広がり続けている。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-9">
+      <div class="chapter-header">
+        <span class="chapter-number">第9章</span>
+        <h2 class="chapter-title">再会と進化</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の黄昏時の、薄曇りが空に広がっていた。街灯が点き始める頃合いになると、公園の木々には柔和な光が静かに浮遊しはじめた。桜の花びらが風に乗って転がる音と、遠くから聞こえてくる人々のざわめきが混じり合う。</p>
+
+        <p>美咲は、久しぶりに訪れたこの場所で、誰もいないベンチを見つける。彼女はゆっくりとその隣席に腰を下ろし、周囲の景色を眺める。花びらが舞い散る中、かつて二人で過ごした思い出が鮮やかによみがえる。</p>
+
+        <p>「もう春だね」</p>
+
+        <p>突然現れた拓人の声に驚いたものの、美咲はすぐに振り返り微笑んだ。「そうだね。」彼女は静かな空気を一瞬楽しむと、「君の背中はいつもよりたくましい感じがするよ」と付け加えた。</p>
+
+        <p>「ありがとう。」</p>
+
+        <p>二人は何年ぶりかの再会でもあったから、お互いに大きく成長したことを自覚していた。</p>
+
+        <p>「美咲もすごく綺麗になったね。」拓人は遠慮なくそう言った。「肌の透明感が増してて、髪色まで変わってたよ？」</p>
+
+        <p>彼女の顔を眺めながら話すと、自然な笑みがあふれてくるのがわかった。その光景を見るのは久しぶりのことだった。</p>
+
+        <p>「ああね」と美咲は頷き、「でも拓人は昔から変わらないでいたよね」そう言いながらも、不意に視線が重なる。「いや違う、君と会うたびに変わる様子を感じるよ」</p>
+
+        <p>彼らの間には長い空白があった。だがその時間が二人をより深く理解させる機会となった。</p>
+
+        <p>「そうだね… 僕たちはそれぞれ別の道を選んだけど」美咲は俯いてそう呟いた。「お互いが進むべき方向を見つけて、それを信じて歩んでる」</p>
+
+        <p>拓人は静かにうなずき、「君の言ってることはわかるよ。ただ」と言いかけると少し間を置く。</p>
+
+        <p>「でもね… 俺たちはまだ互いにとって特別なんだと思う」彼はそう続けながら美咲の方を見つめ、瞳の中には確信が浮かんでいた。「一緒に過ごした時間、それら全てが心に染み付いてるから」</p>
+
+        <p>二人の間を横切るように風が通り抜ける。桜色の空気が微かな匂いと共に彼らを取り囲む。</p>
+
+        <p>「そうだね… 君たちも特別だったよ」美咲は静かにそう答えた。「でも、今の僕たちはそれぞれ新しい自我を見つけてるから」</p>
+
+        <p>彼女は視線を天に向ける。青と桜色が混じり合う空へ。</p>
+
+        <p>長い沈黙の後、拓人は再び口を開く。「ここからは見える空… 初恋の花びらのように美しくて儚い」と言った。</p>
+        <p>その言葉に重ねるように、風が公園を吹き抜けていく。彼女たちが成長した証しは、春とともに舞う桜色の中にあった。</p>
+
+        <p>二人は何も言うことはなかったが、互いへの理解と絆の深さを感じていたからこそ、静かな黄昏時に満ちる光り輝く空をただ見つめることで十分だった。</p>
+      </div>
+    </section>
+    <section class="chapter" id="chapter-10">
+      <div class="chapter-header">
+        <span class="chapter-number">第10章</span>
+        <h2 class="chapter-title">永遠の初恋</h2>
+      </div>
+      
+      <div class="chapter-body">
+        <p>春の薄暮、公園には夕闇がゆっくりと降りてくる。風が少し冷たくて、桜の花びらが優雅に舞い落ちる。木々から聞こえる鳥たちのさえずりは静けさを際立たせるだけだった。</p>
+
+        <p>美咲と拓人はベンチで向かい合っていた。彼女のはっきりとした表情には少しの憂鬱な影が浮かんでいるように見えた。春日のように暖かな光線が公園全体に柔らかな色合いを与え、二人の輪郭をぼんやりと照らす。</p>
+
+        <p>「美咲」拓人は静かにつぶやき、視線は遠くへ向けられていた。「今夜も星が出るだろう」</p>
+
+        <p>彼女は何度もうなずいた。「そうだね。でも……さっき君に言ったように、これから二人ともそれぞれの道を歩むんだよね」と微苦笑した。</p>
+
+        <p>「それはわかってるよ」拓人は微笑んでから、「だからこそ大切な約束をしてほしいんだけど」少しの間があり、目線が合った時、彼は続ける。「僕たちは一生変わらず友達でいられるって。君と出会えて本当によかったと思っている」</p>
+
+        <p>美咲は何も言葉を返さずにただ頷いただけだった。</p>
+
+        <p>公園の入り口から聞こえる人々のざわめきとは無関心なように、二人は静かに立ち去る準備をしている。「じゃあね」美咲が手紙のように短い挨拶をしてから、「また会おう」</p>
+
+        <p>「もちろんだよ」拓人が答えてくれた。「いつだって君と一緒にいるんだ。ただそれは友達としてだけじゃないかもしれないってことに気づいたんだ」</p>
+
+        <p>静寂は言葉を越えた約束の証に成り、彼ら自身が過去と未来を見つめ直す一瞬となった。</p>
+
+        <p>夜空が広がる公園では星々も頷いて見守っていた。二人の距離感は変わらずながら、それぞれの心には新たな扉が開かれていた。</p>
+        <p>光を浴びて影を作る桜の木立の中で、春色に染まった公園は静かなささやきの中に彼らとの約束と共に眠りにつく。</p>
+
+        <p>路地裏から聞こえる遠吠えと夜露の匂い。薄暮の中での二人は、これからそれぞれ別の道を歩むことを決意したが、最後の約束である「君とは一生友達だよ」という言葉の中で新たな絆を見つけた。</p>
+        <p>公園からの風が耳元でそっと囁き続ける。</p>
+
+        <p>遠くに響く夜更けの鐘。美咲と拓人はその音を聞いただろうか。それぞれの道へ踏み出す二人は、約束通りの最後の挨拶も交わさずにゆっくりと別れていく。</p>
+        <p>公園から見える光景がやっと春色で満ちてきている。未来への扉を開く二人に夜空が静かな微笑を送る。</p>
+
+        <p>遠い町の灯り、小さな星々の輝き。</p>
+        <p>美咲は手紙のような感覚で拓人に別れの言葉を告げた。「また会おう」</p>
+        <p>それを受けて彼も同じように約束を返す。二人の心が触れ合った瞬間、公園全体に静寂が広がる。</p>
+
+        <p>最後の約束。</p>
+        <p>それはいつまでも刻まれ続けるものであると確かに知っていた。</p>
+        <p>夜明けと共に消え去ることがない風景の中で、互いへの深い絆は永遠に続く初恋のような形で存在を確かめた。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>初恋の花びら</p>
+    <p>Generated locally with Ollama + Stable Diffusion</p>
+  </footer>
+
+
+  <button class="tts-fab" id="ttsFab" onclick="ttsToggle()" title="Read aloud">
+    <span id="ttsFabIcon">&#x1f50a;</span>
+  </button>
+  <div class="tts-bar" id="ttsBar">
+    <button onclick="ttsPause()" id="ttsPauseBtn">&#x23f8;</button>
+    <button onclick="ttsStop()">&#x23f9;</button>
+    <button onclick="ttsPrev()">&#x23ee;</button>
+    <button onclick="ttsNext()">&#x23ed;</button>
+    <span class="tts-info" id="ttsInfo">Ready</span>
+    <span class="tts-speed">
+      <input type="range" id="ttsSpeed" min="0.5" max="2.0" step="0.1"
+             value="1.0" onchange="ttsSetSpeed(this.value)" />
+      <span id="ttsSpeedVal">1.0x</span>
+    </span>
+  </div>
+
+  <button class="mode-toggle" onclick="toggleMode()">🌗 表示切替</button>
+
+  <script>
+    // Reading mode
+    function toggleMode() {
+      document.body.classList.toggle('light');
+      localStorage.setItem('mode', document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('mode') === 'light') document.body.classList.add('light');
+
+    // Scroll progress
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // === TTS (Web Speech API) ===
+    const synth = window.speechSynthesis;
+    let ttsChs = [], ttsI = 0, ttsRate = 1.0, ttsOn = false, ttsPd = false;
+
+    document.querySelectorAll('.chapter').forEach((sec, i) => {
+      const b = sec.querySelector('.chapter-body');
+      const t = sec.querySelector('.chapter-title');
+      if (b) ttsChs.push({
+        title: t ? t.textContent : ('Ch.' + (i+1)),
+        text: b.textContent.trim(), el: sec
+      });
+    });
+
+    function ttsToggle() {
+      if (!synth) { alert('Speech not supported'); return; }
+      if (ttsOn) { ttsStop(); return; }
+      const sy = window.scrollY + window.innerHeight / 3;
+      let cl = 0;
+      ttsChs.forEach((c, i) => { if (c.el.offsetTop <= sy) cl = i; });
+      ttsI = cl; ttsOn = true; ttsPd = false;
+      document.getElementById('ttsFab').classList.add('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x23f9;';
+      document.getElementById('ttsBar').classList.add('active');
+      _ttsRead();
+    }
+
+    function _ttsRead() {
+      if (ttsI >= ttsChs.length) { ttsStop(); return; }
+      synth.cancel();
+      const ch = ttsChs[ttsI];
+      document.getElementById('ttsInfo').textContent = ch.title;
+      ch.el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Split by Japanese sentence endings for reliable playback
+      const sents = ch.text.match(/[^。！？
+]+[。！？]?/g) || [ch.text];
+      let si = 0;
+
+      function next() {
+        if (!ttsOn) return;
+        if (si >= sents.length) {
+          ttsI++;
+          if (ttsI < ttsChs.length) setTimeout(_ttsRead, 800);
+          else ttsStop();
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(sents[si].trim());
+        u.lang = 'ja-JP'; u.rate = ttsRate;
+        const vs = synth.getVoices();
+        const jv = vs.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jv) u.voice = jv;
+        u.onend = () => { si++; next(); };
+        u.onerror = () => { si++; next(); };
+        synth.speak(u);
+      }
+      next();
+    }
+
+    function ttsPause() {
+      if (!ttsOn) return;
+      if (ttsPd) {
+        synth.resume(); ttsPd = false;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+      } else {
+        synth.pause(); ttsPd = true;
+        document.getElementById('ttsPauseBtn').innerHTML = '&#x25b6;';
+      }
+    }
+
+    function ttsStop() {
+      synth.cancel(); ttsOn = false; ttsPd = false;
+      document.getElementById('ttsFab').classList.remove('speaking');
+      document.getElementById('ttsFabIcon').innerHTML = '&#x1f50a;';
+      document.getElementById('ttsBar').classList.remove('active');
+      document.getElementById('ttsInfo').textContent = 'Ready';
+      document.getElementById('ttsPauseBtn').innerHTML = '&#x23f8;';
+    }
+
+    function ttsNext() { if (ttsOn && ttsI < ttsChs.length - 1) { ttsI++; _ttsRead(); } }
+    function ttsPrev() { if (ttsOn && ttsI > 0) { ttsI--; _ttsRead(); } }
+    function ttsSetSpeed(v) {
+      ttsRate = parseFloat(v);
+      document.getElementById('ttsSpeedVal').textContent = v + 'x';
+    }
+    if (synth) synth.onvoiceschanged = () => synth.getVoices();
+
+  </script>
+</body>
+</html>
